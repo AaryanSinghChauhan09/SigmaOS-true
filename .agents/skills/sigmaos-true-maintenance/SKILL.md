@@ -1,6 +1,6 @@
 ---
 name: sigmaos-true-maintenance
-description: Maintain SigmaOS-true (system): true(1)-compatible no-op command
+description: "Maintain SigmaOS-true (system): true(1)-compatible no-op command"
 ---
 
 # SigmaOS-true Maintenance & Parity Skill

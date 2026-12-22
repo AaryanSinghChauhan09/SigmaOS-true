@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS true — no-op success command"
+description = "true(1)-compatible no-op command"
 license = "GPL-3.0-or-later"
 publish = false
 

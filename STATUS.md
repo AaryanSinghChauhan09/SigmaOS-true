@@ -30,6 +30,22 @@
 See `AGENTS.md` — it is the authoritative rule set (build/test gates, no-unsafe, AAA tests,
 GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure defaults).
 
+## Debian-Track Readiness (Debian/Mint-style stability)
+
+`sigmaos-true` is a no-op used in Debian-track script guards:
+
+- [ ] Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb/scripts/publish-deb.sh` (maintainer GPG key `SIGMAOS_DEB_SIGN_KEY` from CI secrets).
+- [ ] Repo served over HTTPS at `SIGMAOS_DEB_REPO_URL`; referenced when building the Debian live image.
+- [ ] Installed-system verification on clean trixie: `apt install sigmaos-true`; `piuparts` install/upgrade and `autopkgtest` smoke green in CI.
+- [ ] true exits with status 0, byte-identical to Debian `coreutils` true on trixie.
+
+## Maintenance & R&D (Debian-like stability)
+
+- Track Debian `coreutils` stable releases and backport safe no-op semantics compatible with SigmaOS identity.
+- Maintain a compatibility matrix: true exit code vs. Debian reference behavior.
+- Regression watch: run true tests on every Debian point release in CI; record results in `wiki/Regression-matrix.md`.
+- Research: none (trivial no-op tool).
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
